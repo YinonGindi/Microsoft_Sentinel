@@ -161,13 +161,6 @@ ASimDhcpEventLogs
 - Windows DHCP writes one file per weekday. Microsoft requires text logs to be append-only (overwritten content is lost), so confirm collection continues across the daily file rollover.
 - The data collection endpoint is created with public network access enabled; adjust it if you use Private Link.
 
-## Version history
-
-| Version | Change |
-|---|---|
-| 1.1.0.2 | `EventCode` is typed as long so the data collection rule service accepts the `in (...)` comparisons |
-| 1.1.0.1 | Rule description shortened to the 256-character service limit |
-| 1.1.0.0 | Azure Monitor Agent file collection with the ASIM transform |
 
 ## Uninstall
 
