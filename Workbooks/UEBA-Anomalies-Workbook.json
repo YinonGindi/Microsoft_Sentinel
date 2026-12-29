@@ -1,0 +1,1773 @@
+{
+  "version": "Notebook/1.0",
+  "items": [
+    {
+      "type": 1,
+      "name": "header",
+      "content": {
+        "json": "## UEBA & Anomalies"
+      }
+    },
+    {
+      "type": 9,
+      "name": "global-params",
+      "content": {
+        "version": "KqlParameterItem/1.0",
+        "style": "pills",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "parameters": [
+          {
+            "id": "p1",
+            "version": "KqlParameterItem/1.0",
+            "name": "TimeRange",
+            "label": "Time range",
+            "type": 4,
+            "isRequired": true,
+            "value": {
+              "durationMs": 604800000
+            },
+            "typeSettings": {
+              "selectableValues": [
+                {
+                  "durationMs": 86400000
+                },
+                {
+                  "durationMs": 259200000
+                },
+                {
+                  "durationMs": 604800000
+                },
+                {
+                  "durationMs": 1209600000
+                },
+                {
+                  "durationMs": 2592000000
+                },
+                {
+                  "durationMs": 7776000000
+                }
+              ],
+              "allowCustom": true
+            }
+          },
+          {
+            "id": "p4",
+            "version": "KqlParameterItem/1.0",
+            "name": "User",
+            "label": "User contains",
+            "type": 1,
+            "value": ""
+          },
+          {
+            "id": "g5",
+            "version": "KqlParameterItem/1.0",
+            "name": "ShowHelp",
+            "label": "Show help",
+            "type": 10,
+            "isRequired": true,
+            "jsonData": "[{\"value\": \"Yes\", \"label\": \"Yes\"}, {\"value\": \"No\", \"label\": \"No\", \"selected\": true}]",
+            "value": "No"
+          },
+          {
+            "id": "g3",
+            "version": "KqlParameterItem/1.0",
+            "name": "MainTab",
+            "type": 1,
+            "isHiddenWhenLocked": true,
+            "value": "ueba"
+          },
+          {
+            "id": "g4",
+            "version": "KqlParameterItem/1.0",
+            "name": "Tab",
+            "type": 1,
+            "isHiddenWhenLocked": true,
+            "value": "overview"
+          }
+        ]
+      }
+    },
+    {
+      "type": 11,
+      "name": "maintabs",
+      "content": {
+        "version": "LinkItem/1.0",
+        "style": "tabs",
+        "links": [
+          {
+            "id": "m1",
+            "cellValue": "MainTab",
+            "linkTarget": "parameter",
+            "linkLabel": "UEBA (BehaviorAnalytics)",
+            "subTarget": "ueba",
+            "style": "link"
+          },
+          {
+            "id": "m2",
+            "cellValue": "MainTab",
+            "linkTarget": "parameter",
+            "linkLabel": "Anomalies",
+            "subTarget": "anomalies",
+            "style": "link"
+          }
+        ]
+      }
+    },
+    {
+      "type": 12,
+      "name": "main-ueba",
+      "content": {
+        "version": "NotebookGroup/1.0",
+        "groupType": "editable",
+        "items": [
+          {
+            "type": 1,
+            "name": "ueba-h",
+            "content": {
+              "json": "### UEBA \u2013 BehaviorAnalytics\n`InvestigationPriority` is 0\u201310. The *High-priority threshold* controls what counts as high."
+            }
+          },
+          {
+            "type": 9,
+            "name": "ueba-params",
+            "content": {
+              "version": "KqlParameterItem/1.0",
+              "style": "pills",
+              "queryType": 0,
+              "resourceType": "microsoft.operationalinsights/workspaces",
+              "parameters": [
+                {
+                  "id": "p2",
+                  "version": "KqlParameterItem/1.0",
+                  "name": "EventSource",
+                  "label": "Event source",
+                  "type": 2,
+                  "multiSelect": true,
+                  "quote": "'",
+                  "delimiter": ",",
+                  "query": "BehaviorAnalytics\n| where TimeGenerated {TimeRange}\n| distinct EventSource\n| order by EventSource asc",
+                  "isRequired": true,
+                  "typeSettings": {
+                    "additionalResourceOptions": [
+                      "value::all"
+                    ],
+                    "selectAllValue": "*",
+                    "showDefault": false
+                  },
+                  "defaultValue": "value::all",
+                  "queryType": 0,
+                  "resourceType": "microsoft.operationalinsights/workspaces"
+                },
+                {
+                  "id": "p3",
+                  "version": "KqlParameterItem/1.0",
+                  "name": "MinPriority",
+                  "label": "Min investigation priority",
+                  "type": 2,
+                  "isRequired": true,
+                  "jsonData": "[{\"value\": \"0\", \"label\": \"0\", \"selected\": true}, {\"value\": \"1\", \"label\": \"1\"}, {\"value\": \"2\", \"label\": \"2\"}, {\"value\": \"3\", \"label\": \"3\"}, {\"value\": \"4\", \"label\": \"4\"}, {\"value\": \"5\", \"label\": \"5\"}, {\"value\": \"6\", \"label\": \"6\"}, {\"value\": \"7\", \"label\": \"7\"}, {\"value\": \"8\", \"label\": \"8\"}, {\"value\": \"9\", \"label\": \"9\"}, {\"value\": \"10\", \"label\": \"10\"}]",
+                  "value": "0"
+                },
+                {
+                  "id": "p5",
+                  "version": "KqlParameterItem/1.0",
+                  "name": "HighPriority",
+                  "label": "High-priority threshold",
+                  "type": 2,
+                  "isRequired": true,
+                  "jsonData": "[{\"value\": \"1\", \"label\": \"1\"}, {\"value\": \"2\", \"label\": \"2\"}, {\"value\": \"3\", \"label\": \"3\"}, {\"value\": \"4\", \"label\": \"4\"}, {\"value\": \"5\", \"label\": \"5\", \"selected\": true}, {\"value\": \"6\", \"label\": \"6\"}, {\"value\": \"7\", \"label\": \"7\"}, {\"value\": \"8\", \"label\": \"8\"}, {\"value\": \"9\", \"label\": \"9\"}, {\"value\": \"10\", \"label\": \"10\"}]",
+                  "value": "5"
+                }
+              ]
+            }
+          },
+          {
+            "type": 11,
+            "name": "tabs",
+            "content": {
+              "version": "LinkItem/1.0",
+              "style": "tabs",
+              "links": [
+                {
+                  "id": "t0",
+                  "cellValue": "Tab",
+                  "linkTarget": "parameter",
+                  "linkLabel": "Overview",
+                  "subTarget": "overview",
+                  "style": "link"
+                },
+                {
+                  "id": "t1",
+                  "cellValue": "Tab",
+                  "linkTarget": "parameter",
+                  "linkLabel": "Users",
+                  "subTarget": "users",
+                  "style": "link"
+                },
+                {
+                  "id": "t2",
+                  "cellValue": "Tab",
+                  "linkTarget": "parameter",
+                  "linkLabel": "Activity insights",
+                  "subTarget": "activity",
+                  "style": "link"
+                },
+                {
+                  "id": "t3",
+                  "cellValue": "Tab",
+                  "linkTarget": "parameter",
+                  "linkLabel": "Devices & network",
+                  "subTarget": "network",
+                  "style": "link"
+                },
+                {
+                  "id": "t4",
+                  "cellValue": "Tab",
+                  "linkTarget": "parameter",
+                  "linkLabel": "Investigation",
+                  "subTarget": "invest",
+                  "style": "link"
+                }
+              ]
+            }
+          },
+          {
+            "type": 12,
+            "content": {
+              "version": "NotebookGroup/1.0",
+              "groupType": "editable",
+              "items": [
+                {
+                  "type": 12,
+                  "name": "wrap-kpi",
+                  "content": {
+                    "version": "NotebookGroup/1.0",
+                    "groupType": "editable",
+                    "items": [
+                      {
+                        "type": 1,
+                        "name": "kpi-help",
+                        "content": {
+                          "json": "\u2139\ufe0f Totals for the filtered period. **High-priority** = events with InvestigationPriority \u2265 the selected threshold.",
+                          "style": "info"
+                        },
+                        "conditionalVisibility": {
+                          "parameterName": "ShowHelp",
+                          "comparison": "isEqualTo",
+                          "value": "Yes"
+                        }
+                      },
+                      {
+                        "type": 3,
+                        "content": {
+                          "version": "KqlItem/1.0",
+                          "query": "BehaviorAnalytics\n| where TimeGenerated {TimeRange}\n| where \"*\" in ({EventSource}) or EventSource in ({EventSource})\n| where InvestigationPriority >= {MinPriority}\n| where isempty(\"{User}\") or UserPrincipalName has \"{User}\" or UserName has \"{User}\"\n| summarize Events=count(), Users=dcount(UserPrincipalName), HighEvents=countif(InvestigationPriority >= {HighPriority}),\n    HighUsers=dcountif(UserPrincipalName, InvestigationPriority >= {HighPriority}), Sources=dcount(EventSource)\n| project-rename ['Total events']=Events, ['Unique users']=Users, ['High-priority events']=HighEvents, ['High-priority users']=HighUsers, ['Event sources']=Sources\n| evaluate narrow()\n| project Metric=Column, Value=toint(Value)",
+                          "size": 4,
+                          "title": "Key metrics",
+                          "timeContextFromParameter": "TimeRange",
+                          "queryType": 0,
+                          "resourceType": "microsoft.operationalinsights/workspaces",
+                          "visualization": "tiles",
+                          "tileSettings": {
+                            "titleContent": {
+                              "columnMatch": "Metric"
+                            },
+                            "leftContent": {
+                              "columnMatch": "Value",
+                              "formatter": 12,
+                              "formatOptions": {
+                                "palette": "auto"
+                              },
+                              "numberFormat": {
+                                "unit": 17,
+                                "options": {
+                                  "maximumSignificantDigits": 3
+                                }
+                              }
+                            },
+                            "showBorder": true
+                          }
+                        },
+                        "name": "kpi"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": 12,
+                  "name": "wrap-trend",
+                  "content": {
+                    "version": "NotebookGroup/1.0",
+                    "groupType": "editable",
+                    "items": [
+                      {
+                        "type": 1,
+                        "name": "trend-help",
+                        "content": {
+                          "json": "\u2139\ufe0f Volume of UEBA events over time, split into High (\u2265 threshold), Low (1 to threshold-1) and None (0). Spikes in *High* deserve review.",
+                          "style": "info"
+                        },
+                        "conditionalVisibility": {
+                          "parameterName": "ShowHelp",
+                          "comparison": "isEqualTo",
+                          "value": "Yes"
+                        }
+                      },
+                      {
+                        "type": 3,
+                        "content": {
+                          "version": "KqlItem/1.0",
+                          "query": "BehaviorAnalytics\n| where TimeGenerated {TimeRange}\n| where \"*\" in ({EventSource}) or EventSource in ({EventSource})\n| where InvestigationPriority >= {MinPriority}\n| where isempty(\"{User}\") or UserPrincipalName has \"{User}\" or UserName has \"{User}\"\n| extend Band = case(InvestigationPriority >= {HighPriority}, \"High\", InvestigationPriority > 0, \"Low\", \"None (0)\")\n| summarize Events=count() by bin(TimeGenerated, {TimeRange:grain}), Band",
+                          "size": 0,
+                          "title": "Events over time by priority band",
+                          "timeContextFromParameter": "TimeRange",
+                          "queryType": 0,
+                          "resourceType": "microsoft.operationalinsights/workspaces",
+                          "visualization": "timechart"
+                        },
+                        "name": "trend"
+                      }
+                    ]
+                  },
+                  "customWidth": "50"
+                },
+                {
+                  "type": 12,
+                  "name": "wrap-allsources",
+                  "content": {
+                    "version": "NotebookGroup/1.0",
+                    "groupType": "editable",
+                    "items": [
+                      {
+                        "type": 1,
+                        "name": "allsources-help",
+                        "content": {
+                          "json": "\u2139\ufe0f Share of each data source across **all users**, ignoring the User, Event source and priority filters (time range only). Use it to see which sources feed UEBA overall.",
+                          "style": "info"
+                        },
+                        "conditionalVisibility": {
+                          "parameterName": "ShowHelp",
+                          "comparison": "isEqualTo",
+                          "value": "Yes"
+                        }
+                      },
+                      {
+                        "type": 3,
+                        "name": "allsources",
+                        "content": {
+                          "version": "KqlItem/1.0",
+                          "size": 0,
+                          "title": "All event sources (all users, unfiltered)",
+                          "visualization": "piechart",
+                          "timeContextFromParameter": "TimeRange",
+                          "queryType": 0,
+                          "resourceType": "microsoft.operationalinsights/workspaces",
+                          "query": "BehaviorAnalytics\n| where TimeGenerated {TimeRange}\n| summarize Events=count() by EventSource\n| order by Events desc"
+                        }
+                      }
+                    ]
+                  },
+                  "customWidth": "50"
+                },
+                {
+                  "type": 12,
+                  "name": "wrap-byactivity",
+                  "content": {
+                    "version": "NotebookGroup/1.0",
+                    "groupType": "editable",
+                    "items": [
+                      {
+                        "type": 1,
+                        "name": "byactivity-help",
+                        "content": {
+                          "json": "\u2139\ufe0f Top 15 activity types (e.g. LogOn, Management, Resource access). Shows what kind of behavior dominates.",
+                          "style": "info"
+                        },
+                        "conditionalVisibility": {
+                          "parameterName": "ShowHelp",
+                          "comparison": "isEqualTo",
+                          "value": "Yes"
+                        }
+                      },
+                      {
+                        "type": 3,
+                        "content": {
+                          "version": "KqlItem/1.0",
+                          "query": "BehaviorAnalytics\n| where TimeGenerated {TimeRange}\n| where \"*\" in ({EventSource}) or EventSource in ({EventSource})\n| where InvestigationPriority >= {MinPriority}\n| where isempty(\"{User}\") or UserPrincipalName has \"{User}\" or UserName has \"{User}\"\n| summarize Events=count() by ActivityType\n| top 15 by Events",
+                          "size": 0,
+                          "title": "Activity types",
+                          "timeContextFromParameter": "TimeRange",
+                          "queryType": 0,
+                          "resourceType": "microsoft.operationalinsights/workspaces",
+                          "visualization": "piechart"
+                        },
+                        "name": "byactivity"
+                      }
+                    ]
+                  },
+                  "customWidth": "50"
+                },
+                {
+                  "type": 12,
+                  "name": "wrap-prio",
+                  "content": {
+                    "version": "NotebookGroup/1.0",
+                    "groupType": "editable",
+                    "items": [
+                      {
+                        "type": 1,
+                        "name": "prio-help",
+                        "content": {
+                          "json": "\u2139\ufe0f How events spread across InvestigationPriority 0\u201310. Most should be 0; a long tail at high values is where to focus.",
+                          "style": "info"
+                        },
+                        "conditionalVisibility": {
+                          "parameterName": "ShowHelp",
+                          "comparison": "isEqualTo",
+                          "value": "Yes"
+                        }
+                      },
+                      {
+                        "type": 3,
+                        "content": {
+                          "version": "KqlItem/1.0",
+                          "query": "BehaviorAnalytics\n| where TimeGenerated {TimeRange}\n| where \"*\" in ({EventSource}) or EventSource in ({EventSource})\n| where InvestigationPriority >= {MinPriority}\n| where isempty(\"{User}\") or UserPrincipalName has \"{User}\" or UserName has \"{User}\"\n| summarize Events=count() by Priority=tostring(InvestigationPriority)\n| order by toint(Priority) asc",
+                          "size": 0,
+                          "title": "Distribution of InvestigationPriority",
+                          "timeContextFromParameter": "TimeRange",
+                          "queryType": 0,
+                          "resourceType": "microsoft.operationalinsights/workspaces",
+                          "visualization": "barchart"
+                        },
+                        "name": "prio"
+                      }
+                    ]
+                  },
+                  "customWidth": "50"
+                }
+              ]
+            },
+            "conditionalVisibility": {
+              "parameterName": "Tab",
+              "comparison": "isEqualTo",
+              "value": "overview"
+            },
+            "name": "grp-overview"
+          },
+          {
+            "type": 12,
+            "content": {
+              "version": "NotebookGroup/1.0",
+              "groupType": "editable",
+              "items": [
+                {
+                  "type": 1,
+                  "name": "u-help",
+                  "content": {
+                    "json": "Select a user in the top table to drill down."
+                  }
+                },
+                {
+                  "type": 12,
+                  "name": "wrap-topusers",
+                  "content": {
+                    "version": "NotebookGroup/1.0",
+                    "groupType": "editable",
+                    "items": [
+                      {
+                        "type": 1,
+                        "name": "topusers-help",
+                        "content": {
+                          "json": "\u2139\ufe0f Users ranked by their highest priority score and number of high-priority events. *Trend* shows the priority values per user. **Click a row** to open the user's activity below.",
+                          "style": "info"
+                        },
+                        "conditionalVisibility": {
+                          "parameterName": "ShowHelp",
+                          "comparison": "isEqualTo",
+                          "value": "Yes"
+                        }
+                      },
+                      {
+                        "type": 3,
+                        "content": {
+                          "version": "KqlItem/1.0",
+                          "query": "BehaviorAnalytics\n| where TimeGenerated {TimeRange}\n| where \"*\" in ({EventSource}) or EventSource in ({EventSource})\n| where InvestigationPriority >= {MinPriority}\n| where isempty(\"{User}\") or UserPrincipalName has \"{User}\" or UserName has \"{User}\"\n| summarize Events=count(), MaxPriority=max(InvestigationPriority), HighEvents=countif(InvestigationPriority >= {HighPriority}),\n    Sources=make_set(EventSource), Activities=dcount(ActionType), Countries=dcount(SourceIPLocation),\n    Trend=make_list(InvestigationPriority, 500), LastSeen=max(TimeGenerated) by UserPrincipalName\n| order by MaxPriority desc, HighEvents desc\n| take 100",
+                          "size": 0,
+                          "title": "Top users by investigation priority",
+                          "timeContextFromParameter": "TimeRange",
+                          "queryType": 0,
+                          "resourceType": "microsoft.operationalinsights/workspaces",
+                          "visualization": "table",
+                          "exportFieldName": "UserPrincipalName",
+                          "exportParameterName": "SelectedUser",
+                          "exportDefaultValue": "none",
+                          "gridSettings": {
+                            "formatters": [
+                              {
+                                "columnMatch": "MaxPriority",
+                                "formatter": 8,
+                                "formatOptions": {
+                                  "palette": "redBright",
+                                  "max": 10,
+                                  "min": 0
+                                }
+                              },
+                              {
+                                "columnMatch": "HighEvents",
+                                "formatter": 8,
+                                "formatOptions": {
+                                  "palette": "orange"
+                                }
+                              },
+                              {
+                                "columnMatch": "Trend",
+                                "formatter": 10,
+                                "formatOptions": {
+                                  "palette": "redBright"
+                                }
+                              }
+                            ],
+                            "filter": true
+                          }
+                        },
+                        "name": "topusers"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": 12,
+                  "name": "wrap-userinsights",
+                  "content": {
+                    "version": "NotebookGroup/1.0",
+                    "groupType": "editable",
+                    "items": [
+                      {
+                        "type": 1,
+                        "name": "userinsights-help",
+                        "content": {
+                          "json": "\u2139\ufe0f Accounts with risky attributes from UsersInsights: **High blast radius** (impact if compromised), **dormant** or **newly created** accounts.",
+                          "style": "info"
+                        },
+                        "conditionalVisibility": {
+                          "parameterName": "ShowHelp",
+                          "comparison": "isEqualTo",
+                          "value": "Yes"
+                        }
+                      },
+                      {
+                        "type": 3,
+                        "content": {
+                          "version": "KqlItem/1.0",
+                          "query": "BehaviorAnalytics\n| where TimeGenerated {TimeRange}\n| where \"*\" in ({EventSource}) or EventSource in ({EventSource})\n| where InvestigationPriority >= {MinPriority}\n| where isempty(\"{User}\") or UserPrincipalName has \"{User}\" or UserName has \"{User}\"\n| summarize arg_max(TimeGenerated, UsersInsights) by UserPrincipalName\n| extend BlastRadius=tostring(UsersInsights.BlastRadius), IsDormant=tostring(UsersInsights.IsDormantAccount),\n    IsNew=tostring(UsersInsights.IsNewAccount), Department=tostring(UsersInsights.Department), DisplayName=tostring(UsersInsights.AccountDisplayName)\n| where BlastRadius =~ \"High\" or IsDormant =~ \"True\" or IsNew =~ \"True\"\n| project UserPrincipalName, DisplayName, Department, BlastRadius, IsDormant, IsNew, LastSeen=TimeGenerated\n| order by BlastRadius asc",
+                          "size": 0,
+                          "title": "Risky account attributes (high blast radius / dormant / new)",
+                          "timeContextFromParameter": "TimeRange",
+                          "queryType": 0,
+                          "resourceType": "microsoft.operationalinsights/workspaces",
+                          "visualization": "table",
+                          "gridSettings": {
+                            "filter": true
+                          }
+                        },
+                        "name": "userinsights"
+                      }
+                    ]
+                  },
+                  "customWidth": "100"
+                },
+                {
+                  "type": 12,
+                  "name": "wrap-userdetail",
+                  "content": {
+                    "version": "NotebookGroup/1.0",
+                    "groupType": "editable",
+                    "items": [
+                      {
+                        "type": 1,
+                        "name": "userdetail-help",
+                        "content": {
+                          "json": "\u2139\ufe0f Every BehaviorAnalytics event for the selected user, with the raw ActivityInsights and DevicesInsights for context.",
+                          "style": "info"
+                        },
+                        "conditionalVisibility": {
+                          "parameterName": "ShowHelp",
+                          "comparison": "isEqualTo",
+                          "value": "Yes"
+                        }
+                      },
+                      {
+                        "type": 3,
+                        "content": {
+                          "version": "KqlItem/1.0",
+                          "query": "BehaviorAnalytics\n| where TimeGenerated {TimeRange}\n| where \"*\" in ({EventSource}) or EventSource in ({EventSource})\n| where InvestigationPriority >= {MinPriority}\n| where isempty(\"{User}\") or UserPrincipalName has \"{User}\" or UserName has \"{User}\"\n| where UserPrincipalName == \"{SelectedUser}\"\n| project TimeGenerated, InvestigationPriority, EventSource, ActivityType, ActionType, SourceIPAddress, SourceIPLocation, SourceDevice,\n    DestinationDevice, ActivityInsights, DevicesInsights\n| order by TimeGenerated desc",
+                          "size": 0,
+                          "title": "Activity for {SelectedUser}",
+                          "timeContextFromParameter": "TimeRange",
+                          "queryType": 0,
+                          "resourceType": "microsoft.operationalinsights/workspaces",
+                          "visualization": "table",
+                          "gridSettings": {
+                            "formatters": [
+                              {
+                                "columnMatch": "InvestigationPriority",
+                                "formatter": 8,
+                                "formatOptions": {
+                                  "palette": "redBright",
+                                  "max": 10,
+                                  "min": 0
+                                }
+                              }
+                            ],
+                            "filter": true
+                          }
+                        },
+                        "name": "userdetail"
+                      }
+                    ]
+                  },
+                  "customWidth": "100",
+                  "conditionalVisibility": {
+                    "parameterName": "SelectedUser",
+                    "comparison": "isNotEqualTo",
+                    "value": "none"
+                  }
+                }
+              ]
+            },
+            "conditionalVisibility": {
+              "parameterName": "Tab",
+              "comparison": "isEqualTo",
+              "value": "users"
+            },
+            "name": "grp-users"
+          },
+          {
+            "type": 12,
+            "content": {
+              "version": "NotebookGroup/1.0",
+              "groupType": "editable",
+              "items": [
+                {
+                  "type": 12,
+                  "name": "wrap-insightcount",
+                  "content": {
+                    "version": "NotebookGroup/1.0",
+                    "groupType": "editable",
+                    "items": [
+                      {
+                        "type": 1,
+                        "name": "insightcount-help",
+                        "content": {
+                          "json": "\u2139\ufe0f Each ActivityInsights flag that was **True** and how many events/users triggered it. **Click a row** to see the events behind it.",
+                          "style": "info"
+                        },
+                        "conditionalVisibility": {
+                          "parameterName": "ShowHelp",
+                          "comparison": "isEqualTo",
+                          "value": "Yes"
+                        }
+                      },
+                      {
+                        "type": 3,
+                        "content": {
+                          "version": "KqlItem/1.0",
+                          "query": "BehaviorAnalytics\n| where TimeGenerated {TimeRange}\n| where \"*\" in ({EventSource}) or EventSource in ({EventSource})\n| where InvestigationPriority >= {MinPriority}\n| where isempty(\"{User}\") or UserPrincipalName has \"{User}\" or UserName has \"{User}\"\n| mv-expand kind=array ActivityInsights\n| extend Insight=tostring(ActivityInsights[0]), Val=tostring(ActivityInsights[1])\n| where Val =~ \"True\"\n| summarize Events=count(), Users=dcount(UserPrincipalName) by Insight\n| order by Events desc",
+                          "size": 0,
+                          "title": "Triggered ActivityInsights flags",
+                          "timeContextFromParameter": "TimeRange",
+                          "queryType": 0,
+                          "resourceType": "microsoft.operationalinsights/workspaces",
+                          "visualization": "table",
+                          "exportFieldName": "Insight",
+                          "exportParameterName": "SelectedInsight",
+                          "exportDefaultValue": "none",
+                          "gridSettings": {
+                            "formatters": [
+                              {
+                                "columnMatch": "Events",
+                                "formatter": 8,
+                                "formatOptions": {
+                                  "palette": "orange"
+                                }
+                              },
+                              {
+                                "columnMatch": "Users",
+                                "formatter": 8,
+                                "formatOptions": {
+                                  "palette": "redBright"
+                                }
+                              }
+                            ],
+                            "filter": true
+                          }
+                        },
+                        "name": "insightcount"
+                      }
+                    ]
+                  },
+                  "customWidth": "50"
+                },
+                {
+                  "type": 12,
+                  "name": "wrap-insighttrend",
+                  "content": {
+                    "version": "NotebookGroup/1.0",
+                    "groupType": "editable",
+                    "items": [
+                      {
+                        "type": 1,
+                        "name": "insighttrend-help",
+                        "content": {
+                          "json": "\u2139\ufe0f How often each insight flag fired over time. A sudden new flag or spike is a signal worth checking.",
+                          "style": "info"
+                        },
+                        "conditionalVisibility": {
+                          "parameterName": "ShowHelp",
+                          "comparison": "isEqualTo",
+                          "value": "Yes"
+                        }
+                      },
+                      {
+                        "type": 3,
+                        "content": {
+                          "version": "KqlItem/1.0",
+                          "query": "BehaviorAnalytics\n| where TimeGenerated {TimeRange}\n| where \"*\" in ({EventSource}) or EventSource in ({EventSource})\n| where InvestigationPriority >= {MinPriority}\n| where isempty(\"{User}\") or UserPrincipalName has \"{User}\" or UserName has \"{User}\"\n| mv-expand kind=array ActivityInsights\n| extend Insight=tostring(ActivityInsights[0]), Val=tostring(ActivityInsights[1])\n| where Val =~ \"True\"\n| summarize Events=count() by bin(TimeGenerated, {TimeRange:grain}), Insight",
+                          "size": 0,
+                          "title": "Insight flags over time",
+                          "timeContextFromParameter": "TimeRange",
+                          "queryType": 0,
+                          "resourceType": "microsoft.operationalinsights/workspaces",
+                          "visualization": "timechart"
+                        },
+                        "name": "insighttrend"
+                      }
+                    ]
+                  },
+                  "customWidth": "50"
+                },
+                {
+                  "type": 12,
+                  "name": "wrap-firsttime",
+                  "content": {
+                    "version": "NotebookGroup/1.0",
+                    "groupType": "editable",
+                    "items": [
+                      {
+                        "type": 1,
+                        "name": "firsttime-help",
+                        "content": {
+                          "json": "\u2139\ufe0f Users doing something for the **first time** (new country, app, ISP, resource, device\u2026), ranked by priority.",
+                          "style": "info"
+                        },
+                        "conditionalVisibility": {
+                          "parameterName": "ShowHelp",
+                          "comparison": "isEqualTo",
+                          "value": "Yes"
+                        }
+                      },
+                      {
+                        "type": 3,
+                        "content": {
+                          "version": "KqlItem/1.0",
+                          "query": "BehaviorAnalytics\n| where TimeGenerated {TimeRange}\n| where \"*\" in ({EventSource}) or EventSource in ({EventSource})\n| where InvestigationPriority >= {MinPriority}\n| where isempty(\"{User}\") or UserPrincipalName has \"{User}\" or UserName has \"{User}\"\n| mv-expand kind=array ActivityInsights\n| extend Insight=tostring(ActivityInsights[0]), Val=tostring(ActivityInsights[1])\n| where Val =~ \"True\"\n| where Insight startswith \"FirstTime\"\n| summarize Insights=make_set(Insight), Events=count(), MaxPriority=max(InvestigationPriority) by UserPrincipalName\n| order by MaxPriority desc, Events desc",
+                          "size": 0,
+                          "title": "First-time behavior by user (country / app / ISP / resource ...)",
+                          "timeContextFromParameter": "TimeRange",
+                          "queryType": 0,
+                          "resourceType": "microsoft.operationalinsights/workspaces",
+                          "visualization": "table",
+                          "gridSettings": {
+                            "formatters": [
+                              {
+                                "columnMatch": "MaxPriority",
+                                "formatter": 8,
+                                "formatOptions": {
+                                  "palette": "redBright",
+                                  "max": 10,
+                                  "min": 0
+                                }
+                              }
+                            ],
+                            "filter": true
+                          }
+                        },
+                        "name": "firsttime"
+                      }
+                    ]
+                  },
+                  "customWidth": "50"
+                },
+                {
+                  "type": 12,
+                  "name": "wrap-uncommon",
+                  "content": {
+                    "version": "NotebookGroup/1.0",
+                    "groupType": "editable",
+                    "items": [
+                      {
+                        "type": 1,
+                        "name": "uncommon-help",
+                        "content": {
+                          "json": "\u2139\ufe0f Activity that is **uncommon** for the user, their peers, or the whole tenant.",
+                          "style": "info"
+                        },
+                        "conditionalVisibility": {
+                          "parameterName": "ShowHelp",
+                          "comparison": "isEqualTo",
+                          "value": "Yes"
+                        }
+                      },
+                      {
+                        "type": 3,
+                        "content": {
+                          "version": "KqlItem/1.0",
+                          "query": "BehaviorAnalytics\n| where TimeGenerated {TimeRange}\n| where \"*\" in ({EventSource}) or EventSource in ({EventSource})\n| where InvestigationPriority >= {MinPriority}\n| where isempty(\"{User}\") or UserPrincipalName has \"{User}\" or UserName has \"{User}\"\n| mv-expand kind=array ActivityInsights\n| extend Insight=tostring(ActivityInsights[0]), Val=tostring(ActivityInsights[1])\n| where Val =~ \"True\"\n| where Insight has \"Uncommonly\"\n| summarize Insights=make_set(Insight), Events=count(), MaxPriority=max(InvestigationPriority) by UserPrincipalName\n| order by MaxPriority desc, Events desc",
+                          "size": 0,
+                          "title": "Uncommon behavior vs. user / peers / tenant",
+                          "timeContextFromParameter": "TimeRange",
+                          "queryType": 0,
+                          "resourceType": "microsoft.operationalinsights/workspaces",
+                          "visualization": "table",
+                          "gridSettings": {
+                            "formatters": [
+                              {
+                                "columnMatch": "MaxPriority",
+                                "formatter": 8,
+                                "formatOptions": {
+                                  "palette": "redBright",
+                                  "max": 10,
+                                  "min": 0
+                                }
+                              }
+                            ],
+                            "filter": true
+                          }
+                        },
+                        "name": "uncommon"
+                      }
+                    ]
+                  },
+                  "customWidth": "50"
+                },
+                {
+                  "type": 12,
+                  "name": "wrap-insightdetail",
+                  "content": {
+                    "version": "NotebookGroup/1.0",
+                    "groupType": "editable",
+                    "items": [
+                      {
+                        "type": 1,
+                        "name": "insightdetail-help",
+                        "content": {
+                          "json": "\u2139\ufe0f Events that triggered the selected insight flag, highest priority first.",
+                          "style": "info"
+                        },
+                        "conditionalVisibility": {
+                          "parameterName": "ShowHelp",
+                          "comparison": "isEqualTo",
+                          "value": "Yes"
+                        }
+                      },
+                      {
+                        "type": 3,
+                        "content": {
+                          "version": "KqlItem/1.0",
+                          "query": "BehaviorAnalytics\n| where TimeGenerated {TimeRange}\n| where \"*\" in ({EventSource}) or EventSource in ({EventSource})\n| where InvestigationPriority >= {MinPriority}\n| where isempty(\"{User}\") or UserPrincipalName has \"{User}\" or UserName has \"{User}\"\n| mv-expand kind=array ActivityInsights\n| extend Insight=tostring(ActivityInsights[0]), Val=tostring(ActivityInsights[1])\n| where Val =~ \"True\"\n| where Insight == \"{SelectedInsight}\"\n| project TimeGenerated, UserPrincipalName, InvestigationPriority, EventSource, ActionType, SourceIPAddress, SourceIPLocation, SourceDevice\n| order by InvestigationPriority desc, TimeGenerated desc",
+                          "size": 0,
+                          "title": "Events with insight: {SelectedInsight}",
+                          "timeContextFromParameter": "TimeRange",
+                          "queryType": 0,
+                          "resourceType": "microsoft.operationalinsights/workspaces",
+                          "visualization": "table",
+                          "gridSettings": {
+                            "formatters": [
+                              {
+                                "columnMatch": "InvestigationPriority",
+                                "formatter": 8,
+                                "formatOptions": {
+                                  "palette": "redBright",
+                                  "max": 10,
+                                  "min": 0
+                                }
+                              }
+                            ],
+                            "filter": true
+                          }
+                        },
+                        "name": "insightdetail"
+                      }
+                    ]
+                  },
+                  "customWidth": "100",
+                  "conditionalVisibility": {
+                    "parameterName": "SelectedInsight",
+                    "comparison": "isNotEqualTo",
+                    "value": "none"
+                  }
+                }
+              ]
+            },
+            "conditionalVisibility": {
+              "parameterName": "Tab",
+              "comparison": "isEqualTo",
+              "value": "activity"
+            },
+            "name": "grp-activity"
+          },
+          {
+            "type": 12,
+            "content": {
+              "version": "NotebookGroup/1.0",
+              "groupType": "editable",
+              "items": [
+                {
+                  "type": 12,
+                  "name": "wrap-countries",
+                  "content": {
+                    "version": "NotebookGroup/1.0",
+                    "groupType": "editable",
+                    "items": [
+                      {
+                        "type": 1,
+                        "name": "countries-help",
+                        "content": {
+                          "json": "\u2139\ufe0f Where activity originates from (SourceIPLocation), with users and the highest priority seen per location.",
+                          "style": "info"
+                        },
+                        "conditionalVisibility": {
+                          "parameterName": "ShowHelp",
+                          "comparison": "isEqualTo",
+                          "value": "Yes"
+                        }
+                      },
+                      {
+                        "type": 3,
+                        "content": {
+                          "version": "KqlItem/1.0",
+                          "query": "BehaviorAnalytics\n| where TimeGenerated {TimeRange}\n| where \"*\" in ({EventSource}) or EventSource in ({EventSource})\n| where InvestigationPriority >= {MinPriority}\n| where isempty(\"{User}\") or UserPrincipalName has \"{User}\" or UserName has \"{User}\"\n| where isnotempty(SourceIPLocation)\n| summarize Events=count(), Users=dcount(UserPrincipalName), MaxPriority=max(InvestigationPriority) by SourceIPLocation\n| order by Events desc",
+                          "size": 0,
+                          "title": "Source locations",
+                          "timeContextFromParameter": "TimeRange",
+                          "queryType": 0,
+                          "resourceType": "microsoft.operationalinsights/workspaces",
+                          "visualization": "table",
+                          "gridSettings": {
+                            "formatters": [
+                              {
+                                "columnMatch": "Events",
+                                "formatter": 8,
+                                "formatOptions": {
+                                  "palette": "blue"
+                                }
+                              },
+                              {
+                                "columnMatch": "MaxPriority",
+                                "formatter": 8,
+                                "formatOptions": {
+                                  "palette": "redBright",
+                                  "max": 10,
+                                  "min": 0
+                                }
+                              }
+                            ],
+                            "filter": true
+                          }
+                        },
+                        "name": "countries"
+                      }
+                    ]
+                  },
+                  "customWidth": "50"
+                },
+                {
+                  "type": 12,
+                  "name": "wrap-ti",
+                  "content": {
+                    "version": "NotebookGroup/1.0",
+                    "groupType": "editable",
+                    "items": [
+                      {
+                        "type": 1,
+                        "name": "ti-help",
+                        "content": {
+                          "json": "\u2139\ufe0f Activity from IPs that matched **Threat Intelligence** (DevicesInsights.ThreatIntelIndicatorType). Any row here should be investigated.",
+                          "style": "info"
+                        },
+                        "conditionalVisibility": {
+                          "parameterName": "ShowHelp",
+                          "comparison": "isEqualTo",
+                          "value": "Yes"
+                        }
+                      },
+                      {
+                        "type": 3,
+                        "content": {
+                          "version": "KqlItem/1.0",
+                          "query": "BehaviorAnalytics\n| where TimeGenerated {TimeRange}\n| where \"*\" in ({EventSource}) or EventSource in ({EventSource})\n| where InvestigationPriority >= {MinPriority}\n| where isempty(\"{User}\") or UserPrincipalName has \"{User}\" or UserName has \"{User}\"\n| extend TI=tostring(DevicesInsights.ThreatIntelIndicatorType), TIDesc=tostring(DevicesInsights.ThreatIntelIndicatorDescription)\n| where isnotempty(TI)\n| summarize Events=count(), Users=make_set(UserPrincipalName), LastSeen=max(TimeGenerated) by SourceIPAddress, TI, TIDesc\n| order by Events desc",
+                          "size": 0,
+                          "title": "Activity from Threat Intel\u2013matched IPs",
+                          "timeContextFromParameter": "TimeRange",
+                          "queryType": 0,
+                          "resourceType": "microsoft.operationalinsights/workspaces",
+                          "visualization": "table",
+                          "gridSettings": {
+                            "filter": true
+                          }
+                        },
+                        "name": "ti"
+                      }
+                    ]
+                  },
+                  "customWidth": "50"
+                },
+                {
+                  "type": 12,
+                  "name": "wrap-isp",
+                  "content": {
+                    "version": "NotebookGroup/1.0",
+                    "groupType": "editable",
+                    "items": [
+                      {
+                        "type": 1,
+                        "name": "isp-help",
+                        "content": {
+                          "json": "\u2139\ufe0f Top internet service providers by events. Unusual ISPs (hosting/VPN providers) can indicate suspicious access.",
+                          "style": "info"
+                        },
+                        "conditionalVisibility": {
+                          "parameterName": "ShowHelp",
+                          "comparison": "isEqualTo",
+                          "value": "Yes"
+                        }
+                      },
+                      {
+                        "type": 3,
+                        "content": {
+                          "version": "KqlItem/1.0",
+                          "query": "BehaviorAnalytics\n| where TimeGenerated {TimeRange}\n| where \"*\" in ({EventSource}) or EventSource in ({EventSource})\n| where InvestigationPriority >= {MinPriority}\n| where isempty(\"{User}\") or UserPrincipalName has \"{User}\" or UserName has \"{User}\"\n| extend ISP=tostring(DevicesInsights.ISP)\n| where isnotempty(ISP)\n| summarize Events=count(), Users=dcount(UserPrincipalName) by ISP\n| top 15 by Events",
+                          "size": 0,
+                          "title": "Top ISPs",
+                          "timeContextFromParameter": "TimeRange",
+                          "queryType": 0,
+                          "resourceType": "microsoft.operationalinsights/workspaces",
+                          "visualization": "barchart"
+                        },
+                        "name": "isp"
+                      }
+                    ]
+                  },
+                  "customWidth": "50"
+                },
+                {
+                  "type": 12,
+                  "name": "wrap-os",
+                  "content": {
+                    "version": "NotebookGroup/1.0",
+                    "groupType": "editable",
+                    "items": [
+                      {
+                        "type": 1,
+                        "name": "os-help",
+                        "content": {
+                          "json": "\u2139\ufe0f Operating system and browser combinations seen. Rare combinations can indicate new or unmanaged devices.",
+                          "style": "info"
+                        },
+                        "conditionalVisibility": {
+                          "parameterName": "ShowHelp",
+                          "comparison": "isEqualTo",
+                          "value": "Yes"
+                        }
+                      },
+                      {
+                        "type": 3,
+                        "content": {
+                          "version": "KqlItem/1.0",
+                          "query": "BehaviorAnalytics\n| where TimeGenerated {TimeRange}\n| where \"*\" in ({EventSource}) or EventSource in ({EventSource})\n| where InvestigationPriority >= {MinPriority}\n| where isempty(\"{User}\") or UserPrincipalName has \"{User}\" or UserName has \"{User}\"\n| extend Browser=tostring(DevicesInsights.Browser), OS=tostring(DevicesInsights.OSFamily)\n| where isnotempty(Browser) or isnotempty(OS)\n| summarize Events=count(), Users=dcount(UserPrincipalName) by OS, Browser\n| order by Events desc",
+                          "size": 0,
+                          "title": "OS / browser combinations",
+                          "timeContextFromParameter": "TimeRange",
+                          "queryType": 0,
+                          "resourceType": "microsoft.operationalinsights/workspaces",
+                          "visualization": "table",
+                          "gridSettings": {
+                            "filter": true
+                          }
+                        },
+                        "name": "os"
+                      }
+                    ]
+                  },
+                  "customWidth": "50"
+                },
+                {
+                  "type": 12,
+                  "name": "wrap-devices",
+                  "content": {
+                    "version": "NotebookGroup/1.0",
+                    "groupType": "editable",
+                    "items": [
+                      {
+                        "type": 1,
+                        "name": "devices-help",
+                        "content": {
+                          "json": "\u2139\ufe0f Source to destination device activity, ranked by priority. Useful for spotting lateral movement.",
+                          "style": "info"
+                        },
+                        "conditionalVisibility": {
+                          "parameterName": "ShowHelp",
+                          "comparison": "isEqualTo",
+                          "value": "Yes"
+                        }
+                      },
+                      {
+                        "type": 3,
+                        "content": {
+                          "version": "KqlItem/1.0",
+                          "query": "BehaviorAnalytics\n| where TimeGenerated {TimeRange}\n| where \"*\" in ({EventSource}) or EventSource in ({EventSource})\n| where InvestigationPriority >= {MinPriority}\n| where isempty(\"{User}\") or UserPrincipalName has \"{User}\" or UserName has \"{User}\"\n| where isnotempty(SourceDevice) or isnotempty(DestinationDevice)\n| summarize Events=count(), Users=dcount(UserPrincipalName), MaxPriority=max(InvestigationPriority) by SourceDevice, DestinationDevice\n| order by MaxPriority desc, Events desc\n| take 100",
+                          "size": 0,
+                          "title": "Device-to-device activity",
+                          "timeContextFromParameter": "TimeRange",
+                          "queryType": 0,
+                          "resourceType": "microsoft.operationalinsights/workspaces",
+                          "visualization": "table",
+                          "gridSettings": {
+                            "formatters": [
+                              {
+                                "columnMatch": "MaxPriority",
+                                "formatter": 8,
+                                "formatOptions": {
+                                  "palette": "redBright",
+                                  "max": 10,
+                                  "min": 0
+                                }
+                              }
+                            ],
+                            "filter": true
+                          }
+                        },
+                        "name": "devices"
+                      }
+                    ]
+                  },
+                  "customWidth": "100"
+                }
+              ]
+            },
+            "conditionalVisibility": {
+              "parameterName": "Tab",
+              "comparison": "isEqualTo",
+              "value": "network"
+            },
+            "name": "grp-network"
+          },
+          {
+            "type": 12,
+            "content": {
+              "version": "NotebookGroup/1.0",
+              "groupType": "editable",
+              "items": [
+                {
+                  "type": 12,
+                  "name": "wrap-hp",
+                  "content": {
+                    "version": "NotebookGroup/1.0",
+                    "groupType": "editable",
+                    "items": [
+                      {
+                        "type": 1,
+                        "name": "hp-help",
+                        "content": {
+                          "json": "\u2139\ufe0f All events at or above the high-priority threshold, with the insight flags that made them suspicious and the user's blast radius.",
+                          "style": "info"
+                        },
+                        "conditionalVisibility": {
+                          "parameterName": "ShowHelp",
+                          "comparison": "isEqualTo",
+                          "value": "Yes"
+                        }
+                      },
+                      {
+                        "type": 3,
+                        "content": {
+                          "version": "KqlItem/1.0",
+                          "query": "BehaviorAnalytics\n| where TimeGenerated {TimeRange}\n| where \"*\" in ({EventSource}) or EventSource in ({EventSource})\n| where InvestigationPriority >= {MinPriority}\n| where isempty(\"{User}\") or UserPrincipalName has \"{User}\" or UserName has \"{User}\"\n| where InvestigationPriority >= {HighPriority}\n| extend TriggeredInsights = bag_keys(ActivityInsights)\n| mv-apply k=TriggeredInsights to typeof(string) on (where tostring(ActivityInsights[k]) =~ \"True\" | summarize Insights=make_set(k))\n| project TimeGenerated, InvestigationPriority, UserPrincipalName, EventSource, ActivityType, ActionType, Insights,\n    SourceIPAddress, SourceIPLocation, SourceDevice, DestinationDevice, BlastRadius=tostring(UsersInsights.BlastRadius), SourceRecordId\n| order by InvestigationPriority desc, TimeGenerated desc\n| take 500",
+                          "size": 0,
+                          "title": "High-priority events (\u2265 threshold) with triggered insights",
+                          "timeContextFromParameter": "TimeRange",
+                          "queryType": 0,
+                          "resourceType": "microsoft.operationalinsights/workspaces",
+                          "visualization": "table",
+                          "gridSettings": {
+                            "formatters": [
+                              {
+                                "columnMatch": "InvestigationPriority",
+                                "formatter": 8,
+                                "formatOptions": {
+                                  "palette": "redBright",
+                                  "max": 10,
+                                  "min": 0
+                                }
+                              }
+                            ],
+                            "filter": true
+                          }
+                        },
+                        "name": "hp"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": 12,
+                  "name": "wrap-incidents",
+                  "content": {
+                    "version": "NotebookGroup/1.0",
+                    "groupType": "editable",
+                    "items": [
+                      {
+                        "type": 1,
+                        "name": "incidents-help",
+                        "content": {
+                          "json": "\u2139\ufe0f High-priority UEBA users that also appear as account entities in **SecurityAlert**. Correlates behavior with actual alerts.",
+                          "style": "info"
+                        },
+                        "conditionalVisibility": {
+                          "parameterName": "ShowHelp",
+                          "comparison": "isEqualTo",
+                          "value": "Yes"
+                        }
+                      },
+                      {
+                        "type": 3,
+                        "name": "incidents",
+                        "content": {
+                          "version": "KqlItem/1.0",
+                          "title": "Incidents involving high-priority UEBA users",
+                          "size": 0,
+                          "query": "BehaviorAnalytics\n| where TimeGenerated {TimeRange}\n| where \"*\" in ({EventSource}) or EventSource in ({EventSource})\n| where InvestigationPriority >= {MinPriority}\n| where isempty(\"{User}\") or UserPrincipalName has \"{User}\" or UserName has \"{User}\"\n| where InvestigationPriority >= {HighPriority}\n| summarize MaxPriority=max(InvestigationPriority) by Upn=tolower(UserPrincipalName)\n| join kind=inner (\n    SecurityAlert\n    | where TimeGenerated {TimeRange}\n    | mv-expand e=todynamic(Entities)\n    | where tostring(e.Type) == \"account\"\n    | extend Upn=tolower(iff(isnotempty(e.UPNSuffix), strcat(e.Name, \"@\", e.UPNSuffix), tostring(e.Name)))\n    | summarize Alerts=make_set(AlertName, 20), AlertCount=dcount(SystemAlertId), Sev=make_set(AlertSeverity) by Upn\n) on Upn\n| project User=Upn, MaxPriority, AlertCount, Sev, Alerts\n| order by MaxPriority desc, AlertCount desc",
+                          "timeContextFromParameter": "TimeRange",
+                          "queryType": 0,
+                          "resourceType": "microsoft.operationalinsights/workspaces",
+                          "visualization": "table",
+                          "gridSettings": {
+                            "formatters": [
+                              {
+                                "columnMatch": "MaxPriority",
+                                "formatter": 8,
+                                "formatOptions": {
+                                  "palette": "redBright",
+                                  "max": 10,
+                                  "min": 0
+                                }
+                              }
+                            ],
+                            "filter": true
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "conditionalVisibility": {
+              "parameterName": "Tab",
+              "comparison": "isEqualTo",
+              "value": "invest"
+            },
+            "name": "grp-invest"
+          }
+        ]
+      },
+      "conditionalVisibility": {
+        "parameterName": "MainTab",
+        "comparison": "isEqualTo",
+        "value": "ueba"
+      }
+    },
+    {
+      "type": 12,
+      "name": "main-anomalies",
+      "content": {
+        "version": "NotebookGroup/1.0",
+        "groupType": "editable",
+        "items": [
+          {
+            "type": 1,
+            "name": "anom-h",
+            "content": {
+              "json": "### Anomalies (built-in table)\n`Score` is 0\u20131. Select a rule or user in the tables to drill down."
+            }
+          },
+          {
+            "type": 9,
+            "name": "anom-params",
+            "content": {
+              "version": "KqlParameterItem/1.0",
+              "style": "pills",
+              "queryType": 0,
+              "resourceType": "microsoft.operationalinsights/workspaces",
+              "parameters": [
+                {
+                  "id": "a1",
+                  "version": "KqlParameterItem/1.0",
+                  "name": "MinScore",
+                  "label": "Min anomaly score",
+                  "type": 2,
+                  "isRequired": true,
+                  "jsonData": "[{\"value\": \"0\", \"label\": \"0\", \"selected\": true}, {\"value\": \"0.5\", \"label\": \"0.5\"}, {\"value\": \"0.6\", \"label\": \"0.6\"}, {\"value\": \"0.7\", \"label\": \"0.7\"}, {\"value\": \"0.8\", \"label\": \"0.8\"}, {\"value\": \"0.9\", \"label\": \"0.9\"}]",
+                  "value": "0"
+                },
+                {
+                  "id": "a2",
+                  "version": "KqlParameterItem/1.0",
+                  "name": "AnomalyRule",
+                  "label": "Anomaly rule",
+                  "type": 2,
+                  "multiSelect": true,
+                  "quote": "'",
+                  "delimiter": ",",
+                  "isRequired": true,
+                  "query": "Anomalies\n| where TimeGenerated {TimeRange}\n| distinct AnomalyTemplateName\n| order by AnomalyTemplateName asc",
+                  "typeSettings": {
+                    "additionalResourceOptions": [
+                      "value::all"
+                    ],
+                    "selectAllValue": "*",
+                    "showDefault": false
+                  },
+                  "defaultValue": "value::all",
+                  "queryType": 0,
+                  "resourceType": "microsoft.operationalinsights/workspaces"
+                }
+              ]
+            }
+          },
+          {
+            "type": 12,
+            "name": "wrap-akpi",
+            "content": {
+              "version": "NotebookGroup/1.0",
+              "groupType": "editable",
+              "items": [
+                {
+                  "type": 1,
+                  "name": "akpi-help",
+                  "content": {
+                    "json": "\u2139\ufe0f Totals from the built-in **Anomalies** table for the filtered period. Score is 0\u20131.",
+                    "style": "info"
+                  },
+                  "conditionalVisibility": {
+                    "parameterName": "ShowHelp",
+                    "comparison": "isEqualTo",
+                    "value": "Yes"
+                  }
+                },
+                {
+                  "type": 3,
+                  "content": {
+                    "version": "KqlItem/1.0",
+                    "query": "Anomalies\n| where TimeGenerated {TimeRange}\n| where Score >= {MinScore}\n| where \"*\" in ({AnomalyRule}) or AnomalyTemplateName in ({AnomalyRule})\n| where isempty(\"{User}\") or UserPrincipalName has \"{User}\" or UserName has \"{User}\"\n| summarize Anomalies=count(), Rules=dcount(AnomalyTemplateName), Users=dcount(UserPrincipalName), IPs=dcount(SourceIpAddress), HighScore=countif(Score >= 0.8)\n| project-rename ['Total anomalies']=Anomalies, ['Anomaly rules']=Rules, ['Users']=Users, ['Source IPs']=IPs, ['Score \u2265 0.8']=HighScore\n| evaluate narrow()\n| project Metric=Column, Value=toint(Value)",
+                    "size": 4,
+                    "title": "Key metrics",
+                    "timeContextFromParameter": "TimeRange",
+                    "queryType": 0,
+                    "resourceType": "microsoft.operationalinsights/workspaces",
+                    "visualization": "tiles",
+                    "tileSettings": {
+                      "titleContent": {
+                        "columnMatch": "Metric"
+                      },
+                      "leftContent": {
+                        "columnMatch": "Value",
+                        "formatter": 12,
+                        "formatOptions": {
+                          "palette": "auto"
+                        },
+                        "numberFormat": {
+                          "unit": 17,
+                          "options": {
+                            "maximumSignificantDigits": 3
+                          }
+                        }
+                      },
+                      "showBorder": true
+                    }
+                  },
+                  "name": "akpi"
+                }
+              ]
+            }
+          },
+          {
+            "type": 12,
+            "name": "wrap-atrend",
+            "content": {
+              "version": "NotebookGroup/1.0",
+              "groupType": "editable",
+              "items": [
+                {
+                  "type": 1,
+                  "name": "atrend-help",
+                  "content": {
+                    "json": "\u2139\ufe0f Anomalies over time per anomaly rule. Spikes may reflect real activity or a noisy rule.",
+                    "style": "info"
+                  },
+                  "conditionalVisibility": {
+                    "parameterName": "ShowHelp",
+                    "comparison": "isEqualTo",
+                    "value": "Yes"
+                  }
+                },
+                {
+                  "type": 3,
+                  "content": {
+                    "version": "KqlItem/1.0",
+                    "query": "Anomalies\n| where TimeGenerated {TimeRange}\n| where Score >= {MinScore}\n| where \"*\" in ({AnomalyRule}) or AnomalyTemplateName in ({AnomalyRule})\n| where isempty(\"{User}\") or UserPrincipalName has \"{User}\" or UserName has \"{User}\"\n| summarize Anomalies=count() by bin(TimeGenerated, {TimeRange:grain}), AnomalyTemplateName",
+                    "size": 0,
+                    "title": "Anomalies over time by rule",
+                    "timeContextFromParameter": "TimeRange",
+                    "queryType": 0,
+                    "resourceType": "microsoft.operationalinsights/workspaces",
+                    "visualization": "timechart"
+                  },
+                  "name": "atrend"
+                }
+              ]
+            },
+            "customWidth": "50"
+          },
+          {
+            "type": 12,
+            "name": "wrap-atactic",
+            "content": {
+              "version": "NotebookGroup/1.0",
+              "groupType": "editable",
+              "items": [
+                {
+                  "type": 1,
+                  "name": "atactic-help",
+                  "content": {
+                    "json": "\u2139\ufe0f Anomalies mapped to MITRE ATT&CK tactics, showing which attack stages are most represented.",
+                    "style": "info"
+                  },
+                  "conditionalVisibility": {
+                    "parameterName": "ShowHelp",
+                    "comparison": "isEqualTo",
+                    "value": "Yes"
+                  }
+                },
+                {
+                  "type": 3,
+                  "content": {
+                    "version": "KqlItem/1.0",
+                    "query": "Anomalies\n| where TimeGenerated {TimeRange}\n| where Score >= {MinScore}\n| where \"*\" in ({AnomalyRule}) or AnomalyTemplateName in ({AnomalyRule})\n| where isempty(\"{User}\") or UserPrincipalName has \"{User}\" or UserName has \"{User}\"\n| extend T=replace_regex(tostring(Tactics), @'[\\[\\]\" ]', '')\n| mv-expand Tactic=split(T, \",\") to typeof(string)\n| where isnotempty(Tactic)\n| summarize Anomalies=count() by Tactic\n| order by Anomalies desc",
+                    "size": 0,
+                    "title": "Anomalies by MITRE tactic",
+                    "timeContextFromParameter": "TimeRange",
+                    "queryType": 0,
+                    "resourceType": "microsoft.operationalinsights/workspaces",
+                    "visualization": "barchart"
+                  },
+                  "name": "atactic"
+                }
+              ]
+            },
+            "customWidth": "50"
+          },
+          {
+            "type": 12,
+            "name": "wrap-arules",
+            "content": {
+              "version": "NotebookGroup/1.0",
+              "groupType": "editable",
+              "items": [
+                {
+                  "type": 1,
+                  "name": "arules-help",
+                  "content": {
+                    "json": "\u2139\ufe0f Each anomaly rule with count, users, average/max score and last fire time. **Click a row** to filter the details table.",
+                    "style": "info"
+                  },
+                  "conditionalVisibility": {
+                    "parameterName": "ShowHelp",
+                    "comparison": "isEqualTo",
+                    "value": "Yes"
+                  }
+                },
+                {
+                  "type": 3,
+                  "content": {
+                    "version": "KqlItem/1.0",
+                    "query": "Anomalies\n| where TimeGenerated {TimeRange}\n| where Score >= {MinScore}\n| where \"*\" in ({AnomalyRule}) or AnomalyTemplateName in ({AnomalyRule})\n| where isempty(\"{User}\") or UserPrincipalName has \"{User}\" or UserName has \"{User}\"\n| summarize Anomalies=count(), Users=dcount(UserPrincipalName), AvgScore=round(avg(Score),2), MaxScore=round(max(Score),2), LastSeen=max(TimeGenerated) by AnomalyTemplateName\n| order by Anomalies desc",
+                    "size": 0,
+                    "title": "Anomaly rules",
+                    "timeContextFromParameter": "TimeRange",
+                    "queryType": 0,
+                    "resourceType": "microsoft.operationalinsights/workspaces",
+                    "visualization": "table",
+                    "exportFieldName": "AnomalyTemplateName",
+                    "exportParameterName": "SelectedRule",
+                    "exportDefaultValue": "none",
+                    "gridSettings": {
+                      "formatters": [
+                        {
+                          "columnMatch": "Anomalies",
+                          "formatter": 8,
+                          "formatOptions": {
+                            "palette": "orange"
+                          }
+                        },
+                        {
+                          "columnMatch": "MaxScore",
+                          "formatter": 8,
+                          "formatOptions": {
+                            "palette": "redBright",
+                            "max": 1,
+                            "min": 0
+                          }
+                        }
+                      ],
+                      "filter": true
+                    }
+                  },
+                  "name": "arules"
+                }
+              ]
+            },
+            "customWidth": "50"
+          },
+          {
+            "type": 12,
+            "name": "wrap-ausers",
+            "content": {
+              "version": "NotebookGroup/1.0",
+              "groupType": "editable",
+              "items": [
+                {
+                  "type": 1,
+                  "name": "ausers-help",
+                  "content": {
+                    "json": "\u2139\ufe0f Users with the most / highest-scoring anomalies. **Click a row** to filter the details table.",
+                    "style": "info"
+                  },
+                  "conditionalVisibility": {
+                    "parameterName": "ShowHelp",
+                    "comparison": "isEqualTo",
+                    "value": "Yes"
+                  }
+                },
+                {
+                  "type": 3,
+                  "content": {
+                    "version": "KqlItem/1.0",
+                    "query": "Anomalies\n| where TimeGenerated {TimeRange}\n| where Score >= {MinScore}\n| where \"*\" in ({AnomalyRule}) or AnomalyTemplateName in ({AnomalyRule})\n| where isempty(\"{User}\") or UserPrincipalName has \"{User}\" or UserName has \"{User}\"\n| where isnotempty(UserPrincipalName)\n| summarize Anomalies=count(), Rules=dcount(AnomalyTemplateName), MaxScore=round(max(Score),2), RuleList=make_set(AnomalyTemplateName), LastSeen=max(TimeGenerated) by UserPrincipalName\n| order by MaxScore desc, Anomalies desc\n| take 100",
+                    "size": 0,
+                    "title": "Top users by anomalies",
+                    "timeContextFromParameter": "TimeRange",
+                    "queryType": 0,
+                    "resourceType": "microsoft.operationalinsights/workspaces",
+                    "visualization": "table",
+                    "exportFieldName": "UserPrincipalName",
+                    "exportParameterName": "SelectedAnomUser",
+                    "exportDefaultValue": "none",
+                    "gridSettings": {
+                      "formatters": [
+                        {
+                          "columnMatch": "Anomalies",
+                          "formatter": 8,
+                          "formatOptions": {
+                            "palette": "orange"
+                          }
+                        },
+                        {
+                          "columnMatch": "MaxScore",
+                          "formatter": 8,
+                          "formatOptions": {
+                            "palette": "redBright",
+                            "max": 1,
+                            "min": 0
+                          }
+                        }
+                      ],
+                      "filter": true
+                    }
+                  },
+                  "name": "ausers"
+                }
+              ]
+            },
+            "customWidth": "50"
+          },
+          {
+            "type": 12,
+            "name": "wrap-aips",
+            "content": {
+              "version": "NotebookGroup/1.0",
+              "groupType": "editable",
+              "items": [
+                {
+                  "type": 1,
+                  "name": "aips-help",
+                  "content": {
+                    "json": "\u2139\ufe0f Source IPs (and location) involved in anomalies.",
+                    "style": "info"
+                  },
+                  "conditionalVisibility": {
+                    "parameterName": "ShowHelp",
+                    "comparison": "isEqualTo",
+                    "value": "Yes"
+                  }
+                },
+                {
+                  "type": 3,
+                  "content": {
+                    "version": "KqlItem/1.0",
+                    "query": "Anomalies\n| where TimeGenerated {TimeRange}\n| where Score >= {MinScore}\n| where \"*\" in ({AnomalyRule}) or AnomalyTemplateName in ({AnomalyRule})\n| where isempty(\"{User}\") or UserPrincipalName has \"{User}\" or UserName has \"{User}\"\n| where isnotempty(SourceIpAddress)\n| summarize Anomalies=count(), Users=dcount(UserPrincipalName), MaxScore=round(max(Score),2) by SourceIpAddress, SourceLocation=tostring(SourceLocation)\n| order by Anomalies desc\n| take 50",
+                    "size": 0,
+                    "title": "Top source IPs",
+                    "timeContextFromParameter": "TimeRange",
+                    "queryType": 0,
+                    "resourceType": "microsoft.operationalinsights/workspaces",
+                    "visualization": "table",
+                    "gridSettings": {
+                      "formatters": [
+                        {
+                          "columnMatch": "MaxScore",
+                          "formatter": 8,
+                          "formatOptions": {
+                            "palette": "redBright",
+                            "max": 1,
+                            "min": 0
+                          }
+                        }
+                      ],
+                      "filter": true
+                    }
+                  },
+                  "name": "aips"
+                }
+              ]
+            },
+            "customWidth": "50"
+          },
+          {
+            "type": 12,
+            "name": "wrap-adevices",
+            "content": {
+              "version": "NotebookGroup/1.0",
+              "groupType": "editable",
+              "items": [
+                {
+                  "type": 1,
+                  "name": "adevices-help",
+                  "content": {
+                    "json": "\u2139\ufe0f Source devices involved in anomalies.",
+                    "style": "info"
+                  },
+                  "conditionalVisibility": {
+                    "parameterName": "ShowHelp",
+                    "comparison": "isEqualTo",
+                    "value": "Yes"
+                  }
+                },
+                {
+                  "type": 3,
+                  "content": {
+                    "version": "KqlItem/1.0",
+                    "query": "Anomalies\n| where TimeGenerated {TimeRange}\n| where Score >= {MinScore}\n| where \"*\" in ({AnomalyRule}) or AnomalyTemplateName in ({AnomalyRule})\n| where isempty(\"{User}\") or UserPrincipalName has \"{User}\" or UserName has \"{User}\"\n| where isnotempty(SourceDevice)\n| summarize Anomalies=count(), Users=dcount(UserPrincipalName), MaxScore=round(max(Score),2) by SourceDevice\n| order by Anomalies desc\n| take 50",
+                    "size": 0,
+                    "title": "Top source devices",
+                    "timeContextFromParameter": "TimeRange",
+                    "queryType": 0,
+                    "resourceType": "microsoft.operationalinsights/workspaces",
+                    "visualization": "table",
+                    "gridSettings": {
+                      "formatters": [
+                        {
+                          "columnMatch": "MaxScore",
+                          "formatter": 8,
+                          "formatOptions": {
+                            "palette": "redBright",
+                            "max": 1,
+                            "min": 0
+                          }
+                        }
+                      ],
+                      "filter": true
+                    }
+                  },
+                  "name": "adevices"
+                }
+              ]
+            },
+            "customWidth": "50"
+          },
+          {
+            "type": 12,
+            "name": "wrap-adetail",
+            "content": {
+              "version": "NotebookGroup/1.0",
+              "groupType": "editable",
+              "items": [
+                {
+                  "type": 1,
+                  "name": "adetail-help",
+                  "content": {
+                    "json": "\u2139\ufe0f Full anomaly records, filtered by the rule and/or user selected above. AnomalyReasons explains why each one fired.",
+                    "style": "info"
+                  },
+                  "conditionalVisibility": {
+                    "parameterName": "ShowHelp",
+                    "comparison": "isEqualTo",
+                    "value": "Yes"
+                  }
+                },
+                {
+                  "type": 3,
+                  "content": {
+                    "version": "KqlItem/1.0",
+                    "query": "Anomalies\n| where TimeGenerated {TimeRange}\n| where Score >= {MinScore}\n| where \"*\" in ({AnomalyRule}) or AnomalyTemplateName in ({AnomalyRule})\n| where isempty(\"{User}\") or UserPrincipalName has \"{User}\" or UserName has \"{User}\"\n| where \"{SelectedRule}\" == \"none\" or AnomalyTemplateName == \"{SelectedRule}\"\n| where \"{SelectedAnomUser}\" == \"none\" or UserPrincipalName == \"{SelectedAnomUser}\"\n| project TimeGenerated, AnomalyTemplateName, Score, UserPrincipalName, SourceIpAddress, SourceLocation, SourceDevice, Tactics, Techniques, Description, AnomalyReasons\n| order by TimeGenerated desc\n| take 500",
+                    "size": 0,
+                    "title": "Anomaly details (filtered by selected rule / user)",
+                    "timeContextFromParameter": "TimeRange",
+                    "queryType": 0,
+                    "resourceType": "microsoft.operationalinsights/workspaces",
+                    "visualization": "table",
+                    "gridSettings": {
+                      "formatters": [
+                        {
+                          "columnMatch": "Score",
+                          "formatter": 8,
+                          "formatOptions": {
+                            "palette": "redBright",
+                            "max": 1,
+                            "min": 0
+                          }
+                        }
+                      ],
+                      "filter": true
+                    }
+                  },
+                  "name": "adetail"
+                }
+              ]
+            },
+            "customWidth": "100"
+          }
+        ]
+      },
+      "conditionalVisibility": {
+        "parameterName": "MainTab",
+        "comparison": "isEqualTo",
+        "value": "anomalies"
+      }
+    }
+  ],
+  "fallbackResourceIds": [],
+  "fromTemplateId": "sentinel-UserWorkbook",
+  "$schema": "https://github.com/Microsoft/Application-Insights-Workbooks/blob/master/schema/workbook.json"
+}
